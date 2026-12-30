@@ -1,0 +1,101 @@
+#include <stdio.h>
+#define SIZE 5
+
+struct student
+{
+    char name[20];
+    int id;
+    float math, eng;
+    double avg;
+};
+typedef struct student s;
+
+// 1. 統一參數型態為結構陣列 s
+void sort(s stu[], int num);
+void printArr(s stu[], int num);
+void avg(s stu[], int num);
+void swap(s* stu1, s* stu2);
+
+int main()
+{
+    int choice;
+    s stu[SIZE];
+
+    // 2. 函式指標陣列的參數型態必須與上方函式一致
+    void (*f[3])(s[], int) = { sort, avg, printArr };
+
+    // 3. 先輸入學生資料，再進入選單
+    for (int i = 0; i < SIZE; i++) {
+        printf("\n請輸入第 %d 位學生學號：", i + 1);
+        scanf_s("%d", &stu[i].id);
+
+        printf("請輸入學生名字：");
+        scanf_s("%s", stu[i].name, (unsigned int)sizeof(stu[i].name));
+
+        printf("請輸入數學與英文成績（用空白隔開）：");
+        scanf_s("%f %f", &stu[i].math, &stu[i].eng);
+
+        stu[i].avg = 0.0; // 先初始化平均為 0
+    }
+
+     scanf_s("%d", &choice);
+
+    while (choice >= 0 && choice < 3) {
+        (*f[choice])(stu, SIZE); // 傳入整個 stu 陣列
+        printf("Enter a number between 0 and 2, 3 to end: ");
+        scanf_s("%d", &choice);
+    }
+
+    printf("\n=== 程式結束，執行最終結算 ===\n");
+    avg(stu, SIZE);
+    sort(stu, SIZE);
+    printArr(stu, SIZE);
+
+    return 0;
+}
+
+// 計算平均
+void avg(s stu[], int num) {
+    for (int i = 0; i < num; i++) {
+        stu[i].avg = (stu[i].math + stu[i].eng) / 2.0;
+    }
+    printf(">> 平均計算完成！\n");
+}
+
+// 氣泡排序（依平均由小到大）
+void sort(s stu[], int num) {
+    for (int pass = 1; pass < num; ++pass) {
+        for (int i = 0; i < num - 1; ++i) {
+            if (stu[i].avg > stu[i + 1].avg) {
+                swap(&stu[i], &stu[i + 1]); // 直接傳入兩個學生的結構位址
+            }
+        }
+    }
+    printf(">> 排序完成！\n");
+}
+
+// 印出報表
+void printArr(s stu[], int num) {
+    puts("\n目前成績報表：");
+    printf("學號     姓名     國文     英文     平均   名次\n");
+    for (int i = 0; i < num; ++i) {
+        printf("%4d %8s %8.1f %8.1f %8.2f %6d\n",
+            stu[i].id,
+            stu[i].name,
+            stu[i].math,
+            stu[i].eng,
+            stu[i].avg,
+            num - i); // 由小到大排，最後一位是第 1 名
+    }
+    printf("\n最大平均： %.2f\n", stu[num - 1].avg);
+    printf("最小平均： %.2f\n\n", stu[0].avg);
+}
+
+// 直接交換兩個 student 結構的內容
+void swap(s* stu1, s* stu2) {
+    s temp = *stu1;
+    *stu1 = *stu2;
+    *stu2 = temp;
+}
+
+
