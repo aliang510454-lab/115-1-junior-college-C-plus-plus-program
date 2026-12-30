@@ -1,0 +1,53 @@
+#include <stdio.h>
+
+int main(void)
+{
+    double principal = 0.0; // 初始本金（由使用者輸入）
+    double rate = 0.0; // 年利率（由使用者輸入）
+    double target = 0.0; // 存款目標（由使用者輸入）
+
+    // 1. 讓使用者輸入資料
+    printf("請輸入初始本金: ");
+    scanf("%lf", &principal);
+
+    printf("請輸入年利率 (例如 5%% 請輸入 0.05): ");
+    scanf("%lf", &rate);
+
+    printf("請輸入存款目標金額: ");
+    scanf("%lf", &target);
+
+    // 檢查防呆：如果目標本來就小於等於本金，直接結束
+    if (target <= principal) {
+        printf("\n目前的本金已經達到或超過目標金額！\n");
+        return 0;
+    }
+
+    // 輸出表格欄位標頭（保留原本的格式化排版）
+    printf("\n%4s%21s\n", "Year", "Amount on deposit");
+
+    // 2. 【外層迴圈】：控制年份，一直往後算，直到手動 break 跳出
+    for (unsigned int year = 1; ; ++year) {
+
+        // 每次計算新的一年時，都先把金額重設回「初始本金」
+        double amount = principal;
+
+        // 3. 【內層迴圈】：新手巢狀迴圈的核心！
+        // 代替原本的 pow(1.0 + rate, year) 函數。
+        // 如果今年是第 3 年，這個迴圈就會跑 3 次，讓本金連續乘以 3 次利率。
+        for (unsigned int i = 1; i <= year; ++i) {
+            amount = amount * (1.0 + rate);
+        }
+
+        // 輸出當前年份的這一列資料
+        printf("%4u%21.2f\n", year, amount);
+
+        // 4. 【檢查是否達成目標】：如果當前金額大於或等於目標
+        if (amount >= target) {
+            printf("\n結論：%u 年後可以達成目標！(屆時金額為 $%.2f)\n", year, amount);
+            break; // 達成目標，跳出外層迴圈，結束程式
+        }
+    }
+
+    return 0;
+}
+
