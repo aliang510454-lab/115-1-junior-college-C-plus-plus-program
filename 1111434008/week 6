@@ -1,0 +1,100 @@
+// 1111434008(2).cpp : 此檔案包含 'main' 函式。程式會於該處開始執行及結束執行。
+//
+
+#include <iostream>
+
+int main()
+{
+#include <stdio.h>
+
+    int main();
+        int a, b, c, d;
+        int max1, max2, max3, max4;
+
+        // 1. 讓使用者從鍵盤輸入 4 個數字
+        printf("請輸入四個整數（用空格隔開）：");
+        scanf_s("%d %d %d %d", &a, &b, &c, &d);
+
+        // 2. 使用 else if 判斷大小並排序由大到小
+        if (a >= b && a >= c && a >= d) {
+            max1 = a;
+            if (b >= c && b >= d) {
+                max2 = b;
+                if (c >= d) { max3 = c; max4 = d; }
+                else { max3 = d; max4 = c; }
+            }
+            else if (c >= b && c >= d) {
+                max2 = c;
+                if (b >= d) { max3 = b; max4 = d; }
+                else { max3 = d; max4 = b; }
+            }
+            else {
+                max2 = d;
+                if (b >= c) { max3 = b; max4 = c; }
+                else { max3 = c; max4 = b; }
+            }
+        }
+        else if (b >= a && b >= c && b >= d) {
+            max1 = b;
+            if (a >= c && a >= d) {
+                max2 = a;
+                if (c >= d) { max3 = c; max4 = d; }
+                else { max3 = d; max4 = c; }
+            }
+            else if (c >= a && c >= d) {
+                max2 = c;
+                if (a >= d) { max3 = a; max4 = d; }
+                else { max3 = d; max4 = a; }
+            }
+            else {
+                max2 = d;
+                if (a >= c) { max3 = a; max4 = c; }
+                else { max3 = c; max4 = a; }
+            }
+        }
+        else if (c >= a && c >= b && c >= d) {
+            max1 = c;
+            if (a >= b && a >= d) {
+                max2 = a;
+                if (b >= d) { max3 = b; max4 = d; }
+                else { max3 = d; max4 = b; }
+            }
+            else if (b >= a && b >= d) {
+                max2 = b;
+                if (a >= d) { max3 = a; max4 = d; }
+                else { max3 = d; max4 = a; }
+            }
+            else {
+                max2 = d;
+                if (a >= b) { max3 = a; max4 = b; }
+                else { max3 = b; max4 = a; }
+            }
+        }
+        else {
+            max1 = d;
+            if (a >= b && a >= c) {
+                max2 = a;
+                if (b >= c) { max3 = b; max4 = c; }
+                else { max3 = c; max4 = b; }
+            }
+            else if (b >= a && b >= c) {
+                max2 = b;
+                if (a >= c) { max3 = a; max4 = c; }
+                else { max3 = c; max4 = a; }
+            }
+            else {
+                max2 = c;
+                if (a >= b) { max3 = a; max4 = b; }
+                else { max3 = b; max4 = a; }
+            }
+        }
+
+        // 3. 印出結果
+        printf("由大到小排序為：%d %d %d %d\n", max1, max2, max3, max4);
+
+        return 0;
+    }
+
+
+
+
